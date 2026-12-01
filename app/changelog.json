@@ -1,5 +1,24 @@
 [
  {
+  "v": "4.17.0",
+  "date": "2026-12-01",
+  "notes": [
+   "新範本「動畫工作室」🎬：給主題，動畫師就做一支 3D 低多邊形解說短片（9:16 MP4），HTML 原檔也留著可以再改",
+   "新的內建技能 octa-lowpoly-video：一層一層做（世界 → 上色 → 光 → 鏡頭 → 顏色），每段先拍截圖檢查，再在這台電腦逐格算成影片，不花 API 費用",
+   "設定 → 技能與工具 →「內建技能」可以一鍵加給全部機器人"
+  ],
+  "notes_en": [
+   "New template “Animation studio” 🎬: give the Animator a topic and it makes a 3D low-poly explainer short (9:16 MP4), keeping the HTML so you can ask for changes",
+   "New built-in skill octa-lowpoly-video: built layer by layer (world → paint → light → camera → colour), each cut checked with stills, then rendered frame by frame on this computer — no API cost",
+   "Settings → Skills & tools → “Built-in skills” adds it to all bots in one click"
+  ],
+  "notes_ja": [
+   "新テンプレート「アニメ工房」🎬：テーマを渡すとアニメ係が 3D ローポリの解説ショート動画（9:16 MP4）を作り、HTML も残すので修正を頼めます",
+   "新しい内蔵スキル octa-lowpoly-video：ワールド → 色付け → ライト → カメラ → 色調の順に作り、カットごとに静止画で確認してから、このパソコンでフレームごとに書き出し（API 費用なし）",
+   "設定 → スキルとツール →「内蔵スキル」からすべてのボットに一括追加"
+  ]
+ },
+ {
   "v": "4.16.3",
   "date": "2026-11-10",
   "notes": [

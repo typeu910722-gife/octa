@@ -32,7 +32,8 @@ const TPL=['用瀏覽器打開網站後台','整理成清單或表格','寫入 G
 const TEMPLATES=[{k:'assistant',n:'一般助理',d:'一個機器人，什麼都可以問',e:'🤖'},{k:'research',n:'研究小組',d:'查資料 → 整理摘要',e:'🔎'},
   {k:'shop',n:'門市小幫手',d:'訂單、客服回覆、日報',e:'🛒'},{k:'lodging',n:'民宿入住流程',d:'訂房、打掃清單、入住訊息',e:'🏨'},
   {k:'remind',n:'排程發訊',d:'定時發送訊息、提醒',e:'📅'},{k:'tidy',n:'資料整理',d:'整理表格、名單並輸出檔案',e:'📊'},
-  {k:'watch',n:'網站監看',d:'網頁有變化就通知你',e:'👀'},{k:'game',n:'遊戲自動化',d:'定時開遊戲網頁做重複操作',e:'🎮'}];
+  {k:'watch',n:'網站監看',d:'網頁有變化就通知你',e:'👀'},{k:'game',n:'遊戲自動化',d:'定時開遊戲網頁做重複操作',e:'🎮'},
+  {k:'video',n:'動畫工作室',d:'做 3D 低多邊形解說短片（MP4）',e:'🎬'}];
 const tplHtml=()=>`<div class="tpls">${TEMPLATES.map(t=>`<button type="button" class="tplc" data-t="${t.k}"><span class="te" aria-hidden="true">${t.e}</span><span class="tt"><b>${t.n}</b><small>${t.d}</small></span></button>`).join('')}</div>`;
 function bindTpl(root,after){root.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;
   try{await api('template','POST',{name:b.dataset.t,lang:I18N.lang});b.querySelector('small').textContent=I18N.t('已加入 ✓');b.classList.add('done');await refresh();after&&after()}catch(e){b.disabled=false;toast(e.message)}})}

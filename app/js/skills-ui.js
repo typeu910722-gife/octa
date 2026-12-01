@@ -49,9 +49,11 @@ function skHave(el,d){
       <p class="hmuted" data-u>${esc((s.desc||'').slice(0,180))}</p>
       <small class="hmuted">${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener" data-u>${esc(s.repo||'')}@${esc(s.ver)}</a> · `:''}<span data-u>${esc(s.license||'')}</span>${s.ts?` · <span data-u>${esc(when(s.ts))}</span>`:''}</small>
       ${skAssign('skill',s.name,s.bots)}</div>
-    <div class="mv-acts">${s.src==='github'?`<button type="button" class="ghost sm" data-skupd="${esc(s.name)}">更新</button>`:''}${s.src!=='catalog'?`<button type="button" class="ghost sm danger" data-skdel="${esc(s.name)}">移除</button>`:''}</div></div>`).join('');
-  el.innerHTML=(pend?`<div class="kvs">${pend}</div>`:'')+(rows||'<p class="hmuted">還沒有。說「去 GitHub 學 pdf」或在上面找一個。</p>');
+    <div class="mv-acts">${s.src==='github'?`<button type="button" class="ghost sm" data-skupd="${esc(s.name)}">更新</button>`:''}${s.src!=='catalog'||(d.builtin||[]).some(b=>b.name===s.name)?`<button type="button" class="ghost sm danger" data-skdel="${esc(s.name)}">移除</button>`:''}</div></div>`).join('');
+  const offer=(d.builtin||[]).filter(b=>!(d.installed||[]).some(s=>s.name===b.name)).map(b=>`<div class="skrow"><div class="sktx"><b data-u>${esc(b.name)}</b> <span class="pill">${esc(I18N.t('OCTA 內建'))}</span><p class="hmuted" data-u>${esc(b.desc)}</p></div><div class="mv-acts"><button type="button" class="btn sm" data-skbuilt="${esc(b.name)}">加給全部機器人</button></div></div>`).join('');
+  el.innerHTML=(pend?`<div class="kvs">${pend}</div>`:'')+(rows||'<p class="hmuted">還沒有。說「去 GitHub 學 pdf」或在上面找一個。</p>')+(offer?`<h4>內建技能</h4>${offer}`:'');
   el.onclick=async e=>{const t=e.target;
+    const bi=t.closest('[data-skbuilt]');if(bi){bi.disabled=true;try{await api('skills/builtin','POST',{name:bi.dataset.skbuilt,bots:null});toast(I18N.t('已加入 ✓'));SEC.skills()}catch(x){toast(x.message);bi.disabled=false}return}
     const g=t.closest('[data-skgo]');if(g){closeSheet();openConv(g.dataset.skgo);return}
     const u=t.closest('[data-skupd]');if(u){u.disabled=true;try{const r=await api('skills/update','POST',{name:u.dataset.skupd});toast(r.text||I18N.t('有新版本，核准卡在對話裡'));SEC.skills()}catch(x){toast(x.message);u.disabled=false}return}
     const x=t.closest('[data-skdel]');if(x){confirmIn(x.closest('.skrow'),async()=>{try{await api('skills/'+encodeURIComponent(x.dataset.skdel),'DELETE');toast(I18N.t('已移除'));SEC.skills()}catch(y){toast(y.message)}});return}

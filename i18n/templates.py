@@ -21,6 +21,9 @@ TPL = {
   'game': {'folder': '遊戲自動化', 'notes': '遊戲網址：\n每次要做的步驟：1. 登入 2. 領每日獎勵 3. …\n注意：遵守遊戲規則，不要購買任何東西。',
            'bots': [['g1', '遊戲員', '依分區資料寫的遊戲網址和步驟，用瀏覽器打開遊戲網頁，做重複的操作（例如每日簽到、領獎勵、收成）。做完回報做了什麼、拿到什麼。遇到要付款、輸入密碼或驗證碼就停下來問我；不要購買任何東西，也不要更改帳號設定。']],
            'groups': [], 'routines': [['g1', '每日遊戲', ['09:00', '21:00'], '照分區資料的步驟打開遊戲網頁，完成每日操作，做完回報。']]},
+  'video': {'folder': '動畫工作室', 'notes': '頻道風格：例：冷知識，每支 20–40 秒，9:16 直式。\n主角：例：穿黃西裝的浣熊（原創角色，不用別人的角色）。\n字幕重點色：#ffd43b', 'skills': [['v1', 'octa-lowpoly-video']],
+            'bots': [['v1', '動畫師', '我給主題時，用 octa-lowpoly-video 技能做一支 3D 低多邊形解說短片：先寫 6–12 句旁白（第一句是鉤子），照分區資料的風格與主角，一層一層做（世界 → 上色 → 光 → 鏡頭 → 顏色），每段先拍截圖檢查再算成 MP4，HTML 和 MP4 都放在輸出資料夾。主題的事實不確定時先查資料，附上來源給我確認。']],
+            'groups': []},
  },
  'en': {
   'assistant': {'folder': None, 'bots': [['a', 'Assistant', 'Answer my questions. Use the browser to look things up or work on sites I am signed into when needed. Report the key points in a few sentences when done.']], 'groups': []},
@@ -43,6 +46,9 @@ TPL = {
   'game': {'folder': 'Game automation', 'notes': 'Game URL:\nSteps each time: 1. sign in 2. claim the daily reward 3. …\nNote: follow the game’s rules and never buy anything.',
            'bots': [['g1', 'Gamer', 'Using the game URL and steps in the folder notes, open the game page in the browser and do the repeated actions (daily check-in, rewards, harvests, etc.). Report what you did and what you got. Stop and ask me if a payment, password or verification code is needed; never buy anything or change account settings.']],
            'groups': [], 'routines': [['g1', 'Daily game', ['09:00', '21:00'], 'Open the game page and follow the steps in the folder notes to finish the daily actions, then report.']]},
+  'video': {'folder': 'Animation studio', 'notes': 'Channel style: e.g. fun facts, 20–40 s each, vertical 9:16.\nMain character: e.g. a raccoon in a yellow suit (an original character, not someone else’s).\nCaption highlight colour: #ffd43b', 'skills': [['v1', 'octa-lowpoly-video']],
+            'bots': [['v1', 'Animator', 'When I give you a topic, use the octa-lowpoly-video skill to make a 3D low-poly explainer short: write 6–12 narration lines first (the first one is the hook), follow the style and main character in the folder notes, build it layer by layer (world → paint → light → camera → colour), check each cut with stills before rendering the MP4, and keep both the HTML and the MP4 in the output folder. If a fact is uncertain, look it up first and give me the sources to confirm.']],
+            'groups': []},
  },
  'ja': {
   'assistant': {'folder': None, 'bots': [['a', 'アシスタント', '私の質問に答えてください。必要に応じてブラウザで調べたり、ログイン済みのサイトを操作したりして、終わったら要点を数文で報告してください。']], 'groups': []},
@@ -65,5 +71,8 @@ TPL = {
   'game': {'folder': 'ゲーム自動化', 'notes': 'ゲームの URL：\n毎回の手順：1. ログイン 2. デイリー報酬を受け取る 3. …\n注意：ゲームのルールを守り、何も購入しないこと。',
            'bots': [['g1', 'ゲーム係', 'フォルダのメモのゲーム URL と手順に従い、ブラウザでゲームページを開いて繰り返しの操作（デイリーログイン、報酬受け取り、収穫など）を行ってください。何をして何を得たかを報告してください。支払い・パスワード・認証コードが必要になったら止めて聞いてください。何も購入せず、アカウント設定も変えないでください。']],
            'groups': [], 'routines': [['g1', '毎日のゲーム', ['09:00', '21:00'], 'フォルダのメモの手順でゲームページを開き、デイリー操作を終えたら報告してください。']]},
+  'video': {'folder': 'アニメ工房', 'notes': 'チャンネルのスタイル：例：雑学、1 本 20〜40 秒、縦 9:16。\n主人公：例：黄色いスーツのアライグマ（オリジナルキャラクター。他人のキャラクターは使わない）。\n字幕の強調色：#ffd43b', 'skills': [['v1', 'octa-lowpoly-video']],
+            'bots': [['v1', 'アニメ係', 'テーマを渡されたら octa-lowpoly-video スキルで 3D ローポリの解説ショート動画を作ってください：まずナレーションを 6〜12 文書き（1 文目はフック）、フォルダのメモのスタイルと主人公に合わせ、ワールド → 色付け → ライト → カメラ → 色調の順に作り、各カットを静止画で確認してから MP4 に書き出し、HTML と MP4 を出力フォルダに残してください。事実が不確かなときは先に調べ、出典を添えて確認してください。']],
+            'groups': []},
  },
 }

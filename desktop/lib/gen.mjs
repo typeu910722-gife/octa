@@ -1,3 +1,4 @@
+import { LOWPOLY_NAME, LOWPOLY_SKILL } from './lowpoly-skill.mjs';
 // 4.12 產生圖片／影片: the bot writes a 【產生】 block, OCTA calls the image or video service with the person's own API
 // key (kept in this computer's settings, never shown to the AI), saves the result in the bot's 輸出 folder, and the
 // files go out with the reply (pictures inline, videos with a player).
@@ -292,6 +293,7 @@ export const EXTRA_SKILLS = {
     ].join('\n')
   }
 };
-const skillOf = name => GEN_SKILLS[name] || EXTRA_SKILLS[name];
+const skillOf = name => GEN_SKILLS[name] || EXTRA_SKILLS[name] || (name === LOWPOLY_NAME ? LOWPOLY_SKILL : null);
 export const genSkillMd = name => `---\nname: ${name}\ndescription: ${skillOf(name).desc}\n---\n\n${skillOf(name).body}\n`;
+export { LOWPOLY_NAME, LOWPOLY_SKILL };
 export const skillWords = name => skillOf(name)?.words || '';

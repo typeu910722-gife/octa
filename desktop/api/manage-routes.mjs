@@ -6,6 +6,7 @@ import { GROKBOT_WIN, PALETTE, avatarOk, colorOk, engineOk, fbOk, grokBotOff, mo
 import { ROUTINE_NEEDS_PROMPT, tidyScan, triggerFrom } from './routines.mjs';
 import { cleanTimes, isEvery, localNow } from './schedule.mjs';
 import { TEMPLATES_I18N, TEMPLATE_AVATARS } from './templates.mjs';
+import { installBuiltin } from './skills.mjs';
 import { J, clean, err, folderOk, now, uid } from './util.mjs';
 
 export async function manageRoutes(c) {
@@ -46,6 +47,8 @@ export async function manageRoutes(c) {
         .prepare('INSERT INTO groups_ (id,user_id,name,task,members,folder,created) VALUES (?,?,?,?,?,?,?)')
         .bind('g-' + uid(), U, g.name, g.task, JSON.stringify(g.members.map(k => map[k])), folder, now() + 1)
         .run();
+    // 4.17: built-in skills the template's bots need (e.g. 動畫工作室 → octa-lowpoly-video)
+    for (const [k, name] of raw.skills || []) if (map[k]) await installBuiltin(db, U, name, [map[k]]);
     // routines the template needs start paused: the person fills in the folder notes and times first
     for (const [k, name, times, prompt] of raw.routines || []) {
       if (!map[k]) continue;

@@ -476,3 +476,12 @@
 - [x] svc 加 seen_at、err；runner/svc/seen 記最後一次看的時間（約 30 秒通知畫面一次），看不到畫面時執行器回報原因
 - [x] 每件工作帶 svc 狀態，prompts.svcLine 告訴機器人真實狀態（每幾秒、剩多久、回覆幾次、最後一次看幾秒前或看不到的原因），不要自己開分頁做標記
 - [x] 工作面板卡片、詳細資料顯示「● 最後一次看 N 秒前」／「⚠ 看不到聊天畫面：原因」；測試第 7 項
+
+## 4.17.0 動畫工作室（使用者傳了兩支「用 Claude 做低多邊形影片」的 Reels，「我想把這一套技能結合進 OCTA」，2026-12-01）
+- [x] 內建技能 octa-lowpoly-video（desktop/lib/lowpoly-skill.mjs，SKILL.md＋render.mjs 內嵌）：6 個低多邊形規則＋分層流程（世界→上色→光→鏡頭→顏色）＋每段拍截圖檢查
+- [x] HTML 規格 window.OCTA_FILM = { duration, ready, seek(t) }；render.mjs 不用 npm：無頭 Chrome/Edge 經 DevTools 逐格 seek＋截圖、ffmpeg 組 MP4（預設 1080×1920 30fps，--size 768x1024，--stills 4 張檢查）。沙盒實測 three.js 10 秒片 31 秒算完
+- [x] 範本 video「動畫工作室」：動畫師 🎬，只給它裝技能（templates.py skills 欄 → installBuiltin）；四種語言
+- [x] 設定 → 技能與工具「內建技能」：一鍵加給全部機器人（POST skills/builtin），可移除
+- [x] i18n/build.py 改寫 export const TEMPLATES_I18N
+- [x] 測試 test/lowpoly-video.test.mjs（4）；全套 393 過，失敗 8 項與改之前相同
+- [ ] Windows 實測（Chrome/Edge 路徑、工具箱 ffmpeg）

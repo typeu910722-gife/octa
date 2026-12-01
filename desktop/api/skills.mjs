@@ -10,7 +10,7 @@
 //   - 4.13 擴充工具箱 (st.toolset.extra, default off): off, its tools are not in the catalog, not on the settings page and
 //     not told to bots (4.12 as it was). On: offered, installed on demand without a card, three built-in recipe skills;
 //     anything over BIG_BYTES (ComfyUI and its models) only after the person confirms the size (settings) or a card (bot).
-import { EXTRA_SKILLS, GEN_PROVIDERS, GEN_SKILLS, genSkillMd, skillWords } from '../lib/gen.mjs';
+import { EXTRA_SKILLS, GEN_PROVIDERS, GEN_SKILLS, LOWPOLY_NAME, LOWPOLY_SKILL, genSkillMd, skillWords } from '../lib/gen.mjs';
 import {
   ENGINE_SKILLS, engineLabel, extensionAsSkill, githubClient, rankCandidates, reviewSkill, reviewText, safeSkillName, skillWay
 } from '../lib/skills.mjs';
@@ -523,6 +523,17 @@ export async function ensureExtraSkills(db, U, st) {
   }
 }
 
+// 4.17: built-in skills anyone can add (no key needed) — octa-lowpoly-video (3D low-poly explainer shorts)
+export const BUILTIN_SKILLS = { [LOWPOLY_NAME]: LOWPOLY_SKILL };
+// bots: list of bot ids (added to whoever already has it), or null = all bots
+export async function installBuiltin(db, U, name, bots) {
+  const sk = BUILTIN_SKILLS[name];
+  if (!sk) return null;
+  const files = Object.fromEntries(Object.entries(sk.files).map(([k, d]) => [k, { t: 'text', d }]));
+  const scripts = Object.keys(sk.files).filter(k => /\.(mjs|js|py|sh)$/.test(k));
+  return installSkill(db, U, { name, bots, data: { src: 'catalog', ver: 'octa-4.17', update: true, review: { desc: sk.desc, license: 'MIT', paths: Object.keys(sk.files), scripts, level: 'low' }, files } }, 'catalog');
+}
+
 // ---------- routes ----------
 export async function skillRoutes(c) {
   const { env, db, path, m, url, body, U, me, ok } = c;
@@ -549,6 +560,7 @@ export async function skillRoutes(c) {
     const pending = (await db.prepare("SELECT id, kind, name, bots, conv, ts FROM skill_reqs WHERE user_id=? AND status='wait' ORDER BY id DESC LIMIT 30").bind(U).all()).results;
     return J({
       installed: await skillsView(db, U, null),
+      builtin: Object.entries(BUILTIN_SKILLS).map(([name, sk]) => ({ name, desc: sk.desc })),
       pending: pending.map(p => ({ ...p, bots: botsCol(p.bots) })),
       settings: { selfFind: ss.selfFind, trusted: ss.trusted, token: ss.token ? mask(ss.token) : '' },
       tools: {
@@ -589,6 +601,12 @@ export async function skillRoutes(c) {
     await putSettings(db, U, st);
     if (was !== extraOn(st)) await ensureExtraSkills(db, U, st);
     return ok();
+  }
+  if (path === 'skills/builtin' && m === 'POST') {
+    const name = clean(body.name, 80);
+    if (!BUILTIN_SKILLS[name]) return err('沒有這個內建技能');
+    const bots = body.bots === null || body.bots === undefined ? null : (Array.isArray(body.bots) ? body.bots : []).map(x => clean(x, 64));
+    return ok(await installBuiltin(db, U, name, bots));
   }
   if (path === 'skills/find' && m === 'POST') {
     try {
