@@ -44,6 +44,6 @@ if '--templates' in sys.argv:
         s = open(api, encoding='utf8').read()
         # replace only the TEMPLATES_I18N literal (code after it must stay)
         a = s.index('// Templates offered in the app'); b = s.index('\n};\n', a) + len('\n};\n')
-        s = s[:a] + '// Templates offered in the app, per interface language (generated from i18n/templates.py)\nconst TEMPLATES_I18N = ' + json.dumps(TPL, ensure_ascii=False, indent=1) + ';\n' + s[b:]
+        s = s[:a] + '// Templates offered in the app, per interface language (generated from i18n/templates.py)\nexport const TEMPLATES_I18N = ' + json.dumps(TPL, ensure_ascii=False, indent=1) + ';\n' + s[b:]
         open(api, 'w', encoding='utf8').write(s)
         print('templates embedded in', os.path.relpath(api, ROOT))
