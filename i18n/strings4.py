@@ -757,3 +757,23 @@ T4.update({
  '秒前':('s ago','秒前'),
  '最後一次看':('Last look','最終確認'),
 })
+
+# 4.17 推演沙盤
+T4.update({
+ '/推演':('/Simulate','/シミュレーション'),
+ '推演沙盤：模擬一群人的反應，給你預測報告':('Simulation sandbox: play out how a crowd reacts and get a forecast report','シミュレーション：大勢の反応を再現し、予測レポートを作ります'),
+ '推演沙盤':('Simulation sandbox','シミュレーション'),
+ '用一群模擬角色推演一件事接下來會怎麼發展：誰會支持、誰會反對、風向怎麼變，最後給你一份預測報告。用的是這個機器人自己的 AI，不用另外付費。':('A crowd of simulated characters plays out how something will go — who supports it, who pushes back, how opinion shifts — and you get a forecast report. It uses this bot’s own AI, with no extra cost.','模擬キャラクターの集団で、物事がこの先どう展開するか（誰が賛成し誰が反対し、空気がどう変わるか）を再現し、予測レポートを作ります。このボット自身の AI を使うので追加費用はかかりません。'),
+ '想預測什麼':('What do you want to predict?','何を予測しますか'),
+ '例如：貳宿下個月平日房價調漲 10%，熟客和網友會有什麼反應？':('e.g. If weekday room rates go up 10% next month, how will regulars and people online react?','例：来月、平日の宿泊料金を 10% 上げたら、常連客やネットの反応は？'),
+ '背景資料（可不填）':('Background (optional)','背景資料（任意）'),
+ '貼上新聞、公告草稿、評論、數據…；也可以先在對話裡傳檔案，它會一起讀':('Paste news, a draft announcement, reviews, figures…; files you sent in the chat are read too','ニュース、告知の下書き、レビュー、データなどを貼り付け。会話で送ったファイルも読みます'),
+ '角色數':('Characters','キャラクター数'),
+ '回合數':('Rounds','ラウンド数'),
+ '回合':('rounds','ラウンド'),
+ '要測試的變數（可不填）':('What-if to test (optional)','試したい条件（任意）'),
+ '例如：如果同時推出熟客 9 折呢？':('e.g. What if regulars also get 10% off?','例：同時に常連客 10% オフを出したら？'),
+ '角色和回合越多越準，也越花額度。做完後可以說「跟〇〇聊：問題」，直接問推演裡的某個角色。':('More characters and rounds are more accurate and use more quota. Afterwards, say “Talk to ○○: question” to ask any character directly.','キャラクターとラウンドが多いほど精度が上がり、使用量も増えます。終わったら「〇〇と話す：質問」でキャラクターに直接聞けます。'),
+ '開始推演':('Start simulation','シミュレーション開始'),
+ '開始推演了，做完會在對話裡回報':('Simulation started; the result will come in the chat','シミュレーションを開始しました。結果は会話で報告します'),
+})

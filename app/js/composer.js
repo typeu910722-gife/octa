@@ -22,7 +22,7 @@ $('msg').addEventListener('input',()=>{grow();clearTimeout(grow.t);grow.t=setTim
 let atSel=0;
 function slashItems(){const c=conv(cur);if(!c)return [];const ids=isG(cur)?c.members:[cur];
   const items=[...(OWN_PC()?[{k:'browser',t:'/瀏覽器',d:I18N.t('打開瀏覽器')},{k:'hide',t:'/收起瀏覽器',d:I18N.t('收到背景')}]:[{k:'browser',t:'/瀏覽器',d:I18N.t('看這個機器人的即時畫面')}]),{k:'stop',t:'/停止',d:I18N.t('停止目前的工作')},
-    {k:'shots',t:'/歷史畫面',d:I18N.t('以前的截圖')},{k:'edit',t:'/詳細資料',d:I18N.t('名稱、任務、排程、記憶')},{k:'compact',t:'/壓縮對話',d:I18N.t('重點寫進記憶、刪舊訊息，省額度')},{k:'clear',t:'/清空對話',d:I18N.t('清空對話紀錄')}];
+    {k:'shots',t:'/歷史畫面',d:I18N.t('以前的截圖')},{k:'edit',t:'/詳細資料',d:I18N.t('名稱、任務、排程、記憶')},{k:'sim',t:'/推演',d:I18N.t('推演沙盤：模擬一群人的反應，給你預測報告')},{k:'compact',t:'/壓縮對話',d:I18N.t('重點寫進記憶、刪舊訊息，省額度')},{k:'clear',t:'/清空對話',d:I18N.t('清空對話紀錄')}];
   if(phoneRemote())items.splice(1,0,{k:'url',t:'/網址',d:I18N.t('操控電腦上的網址')});
   for(const id of ids)for(const k of ((S.skills||{})[id]||[]))items.push({k:'skill',t:'/'+k.name,d:'🧩 '+(isG(cur)?bot(id)?.name+' · ':'')+I18N.t('技能'),v:k.name,b:id});
   ((S.quick||{})[cur]||[]).forEach(q=>items.push({k:'quick',t:'⚡ '+(q.length>30?q.slice(0,30)+'…':q),d:I18N.t('常用指令'),v:q}));
@@ -42,7 +42,7 @@ $('atpop').addEventListener('mousedown',e=>{const s2=e.target.closest('[data-sla
 function runSlash(x){if(!x)return;$('msg').value='';grow();$('atpop').hidden=true;const c=conv(cur);if(!c)return;const first=isG(cur)?c.members.find(bot):cur;
   ({browser:()=>phoneRemote()?remoteUrl(isG(cur)?c.members.filter(bot):[cur]):openBrowser(first),hide:()=>openBrowser(first,'',true),stop:()=>api('cancel','POST',{conv:cur}).then(()=>{toast(I18N.t('已停止'));refresh()}),
     url:()=>remoteUrl(isG(cur)?c.members.filter(bot):[cur]),
-    shots:()=>shotSheet(isG(cur)?c.members.filter(bot):[cur]),edit:()=>openDetail(),clear:()=>clearConv(cur),compact:()=>compactConv(cur),
+    sim:()=>simSheet(),shots:()=>shotSheet(isG(cur)?c.members.filter(bot):[cur]),edit:()=>openDetail(),clear:()=>clearConv(cur),compact:()=>compactConv(cur),
     skill:()=>sendMsg((isG(cur)?'@'+bot(x.b)?.name+' ':'')+'請執行技能「'+x.v+'」'),quick:()=>sendMsg(x.v)})[x.k]?.()}
 function startSlash(){const i=$('msg');if(!i.value.startsWith('/'))i.value='/'+i.value;i.focus();i.selectionStart=i.selectionEnd=1;atSel=0;grow();atRender()}
 $('slashBtn').onclick=startSlash;

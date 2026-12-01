@@ -1,5 +1,27 @@
 [
  {
+  "v": "4.17.0",
+  "date": "2026-12-01",
+  "notes": [
+   "新功能「推演沙盤」：在對話裡打「/推演」，寫下想預測的事和背景資料，機器人會建立一群模擬角色、跑好幾回合，推演大家會怎麼反應、風向怎麼變，最後給你一份預測報告（結局和機率、轉折、風險、建議）",
+   "可以選角色數（12／24／48）、回合數（3／5／8），也能加「要測試的變數」比較前後差別，例如「如果同時推出熟客 9 折呢？」",
+   "做完可以說「跟〇〇聊：問題」，直接問推演裡的某個角色為什麼這樣想",
+   "直接說「幫我推演…」也可以；用的是機器人自己的 AI，不用另外裝軟體或付費"
+  ],
+  "notes_en": [
+   "New: Simulation sandbox. Type “/Simulate” in a chat, write what you want to predict and the background, and the bot builds a crowd of simulated characters, plays several rounds of how they react and how opinion shifts, then gives you a forecast report (outcomes and odds, turning points, risks, advice)",
+   "Choose 12 / 24 / 48 characters and 3 / 5 / 8 rounds, and add a what-if to compare, e.g. “What if regulars also get 10% off?”",
+   "Afterwards, say “Talk to ○○: question” to ask any character why they think so",
+   "Saying “simulate …” in plain words works too; it uses the bot's own AI, with nothing extra to install or pay"
+  ],
+  "notes_ja": [
+   "新機能「シミュレーション」：会話で「/シミュレーション」と入力し、予測したいことと背景を書くと、ボットが模擬キャラクターの集団を作って数ラウンド再現し、反応や空気の変化を推測して予測レポート（結末と確率、転換点、リスク、提案）を作ります",
+   "キャラクター数（12／24／48）とラウンド数（3／5／8）を選べ、「試したい条件」を加えて比較できます（例：同時に常連客 10% オフを出したら？）",
+   "終わったら「〇〇と話す：質問」で、キャラクターに直接理由を聞けます",
+   "「〜をシミュレーションして」と普通に頼んでも動きます。ボット自身の AI を使うので、追加のインストールや費用は不要です"
+  ]
+ },
+ {
   "v": "4.16.3",
   "date": "2026-11-10",
   "notes": [
