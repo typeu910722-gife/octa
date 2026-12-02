@@ -1,5 +1,21 @@
 [
  {
+  "v": "4.17.1",
+  "date": "2026-12-02",
+  "notes": [
+   "推演沙盤可以選 100 個角色：100 位虛擬分身會一個一個獨立實測回答（分批做、不湊數），存成「推演_實測.csv」",
+   "推演報告多了「實測匯總」：接受／看情況／不接受各幾人和百分比、各群體分佈、平均立場、最常見的 5 個理由和原話；回覆重點也會先講接受比例"
+  ],
+  "notes_en": [
+   "Simulation sandbox now offers 100 characters: all 100 virtual personas answer one by one on their own (in batches, no padding), saved as “推演_實測.csv”",
+   "The report adds a test summary: how many accept / maybe / reject with percentages, split by group, average stance, and the 5 most common reasons with quotes; the short reply leads with the acceptance rate"
+  ],
+  "notes_ja": [
+   "シミュレーションで 100 キャラクターを選べるように：100 人の仮想ペルソナが一人ずつ個別に回答し（分割実行、水増しなし）、「推演_実測.csv」に保存します",
+   "レポートに実測まとめを追加：受け入れる／状況次第／受け入れないの人数と割合、グループ別分布、平均スタンス、よくある理由トップ 5 と発言。短い返信でもまず受け入れ率を伝えます"
+  ]
+ },
+ {
   "v": "4.17.0",
   "date": "2026-12-01",
   "notes": [

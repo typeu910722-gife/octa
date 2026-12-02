@@ -69,6 +69,10 @@ test('/推演: a short line in the chat, the whole method for the bot, choices c
   const job = db.raw.prepare("SELECT prompt FROM jobs WHERE bot_id=? AND status='pending'").get(bot);
   assert.ok(job.prompt.startsWith('〔推演〕'));
   for (const s of ['建立 48 個角色', '一共 8 回合', '推演_角色.json', '推演_過程.md', '推演報告.md', '去年平日住房率 62%', '熟客 9 折', '跟〇〇聊', '不要對外送出任何訊息']) assert.ok(job.prompt.includes(s), s);
+  // 100 virtual personas: each one tested on its own, in batches, summarised in the report
+  await call(db, 'POST', `sim/${bot}`, { token, body: { question: '早餐加價 50 元？', agents: 100, rounds: 3 } });
+  const j100 = db.raw.prepare("SELECT prompt FROM jobs WHERE bot_id=? AND status='pending' ORDER BY id DESC").get(bot);
+  for (const s of ['建立 100 個角色', '全部 100 筆都要有', '推演_實測.csv', '每批 25 個', '100 位虛擬分身實測匯總', '100 人實測的接受比例']) assert.ok(j100.prompt.includes(s), s);
   // odd numbers fall back to the defaults
   await call(db, 'POST', `sim/${bot}`, { token, body: { question: 'x', agents: 999, rounds: 1 } });
   const j2 = db.raw.prepare("SELECT prompt FROM jobs WHERE bot_id=? AND status='pending' ORDER BY id DESC").get(bot);
@@ -83,4 +87,5 @@ test('plain words: 「幫我推演…」 gets the method, 「跟〇〇聊：…�
   assert.match(scripts['composer.js'], /\{k:'sim',t:'\/推演'/);
   assert.match(scripts['composer.js'], /sim:\(\)=>simSheet\(\)/);
   assert.match(scripts['sim.js'], /api\('sim\/'\+cur,'POST'/);
+  assert.match(scripts['sim.js'], /\[12,24,48,100\]/);
 });
